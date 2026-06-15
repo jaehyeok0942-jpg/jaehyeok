@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>화학 반응식의 반응비를 맞추자!</title>
+    <!-- 귀여운 둥글둥글 폰트 불러오기 (Jua & Fredoka) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- 1. 시작 화면 (학번, 이름 입력) -->
+        <div id="start-screen" class="screen active">
+            <div class="space-ship-decor">🚀</div>
+            <h1>화학 반응식의 반응비를 맞추자!</h1>
+            <p class="subtitle">반중력 챔버에 갇힌 분자들을 안정화시키세요!</p>
+            
+            <div class="input-card">
+                <div class="input-group">
+                    <label for="student-id">학번</label>
+                    <input type="text" id="student-id" placeholder="예: 30215" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="student-name">이름</label>
+                    <input type="text" id="student-name" placeholder="이름을 입력하세요" autocomplete="off">
+                </div>
+                <button id="btn-start" class="btn">🚀 탐사 시작하기</button>
+            </div>
+
+            <!-- 새로 추가된 누적 탐사 통계 카드 -->
+            <div class="stats-card">
+                <h3>📊 명예의 전당 (최고 기록)</h3>
+                <div id="stats-content">
+                    <p>아직 탐사 기록이 없습니다. 첫 기록을 세워보세요! 🌌</p>
+                </div>
+            </div>
+            
+            <div class="rules-card">
+                <h3>🧪 실험 안내</h3>
+                <p>1. 화면에 나오는 화학 반응식의 빈 계수 <strong>x</strong>와 <strong>y</strong>를 채워 넣으세요.</p>
+                <p>2. <strong>제한 시간 300초</strong> 동안 누가 많은 시간을 남기고 통과하는지 겨룹니다!</p>
+                <p>3. <strong>[Tab]</strong> 키로 입력칸을 빠르게 전환하고, <strong>[Enter]</strong>로 주입하세요.</p>
+            </div>
+        </div>
+
+        <!-- 2. 게임 본 화면 -->
+        <div id="game-screen" class="screen">
+            <header id="game-header">
+                <div class="header-info">
+                    <span class="badge stage-badge">STAGE <span id="current-stage">1</span>/7</span>
+                    <span class="student-info-tag">👨‍🚀 <span id="player-display">30215 홍길동</span></span>
+                </div>
+                <div class="timer-container">
+                    <span class="timer-icon">⏳</span>
+                    <div class="timer-bar-wrapper">
+                        <div id="timer-bar"></div>
+                    </div>
+                    <span id="timer-text">300s</span>
+                </div>
+                <div class="score-display">
+                    Score <span id="score-text">0</span>
+                </div>
+            </header>
+
+            <!-- 반중력 물리 엔진 챔버 -->
+            <div class="chamber-container">
+                <div class="chamber-label">반중력 분자 보존 챔버 🛸</div>
+                <canvas id="reaction-chamber" width="800" height="430"></canvas>
+            </div>
+
+            <!-- 하단 화학 반응 수식 제어판 -->
+            <footer id="control-panel">
+                <div class="formula-container">
+                    <div id="formula-display">x CH₄ + y O₂ → 1 CO₂ + 2 H₂O</div>
+                </div>
+
+                <div class="action-container">
+                    <div class="key-inputs">
+                        <div class="input-box-wrapper">
+                            <span class="var-label">x</span>
+                            <input type="number" id="input-x" min="1" max="99" placeholder="?" autocomplete="off">
+                        </div>
+                        <div class="input-box-wrapper">
+                            <span class="var-label">y</span>
+                            <input type="number" id="input-y" min="1" max="99" placeholder="?" autocomplete="off">
+                        </div>
+                    </div>
+                    <button id="btn-inject" class="btn">🧪 계수 주입 (Enter)</button>
+                </div>
+                <div class="keyboard-hint">[Tab] 입력칸 이동 | [Enter] 주입</div>
+            </footer>
+        </div>
+
+        <!-- 3. 결과 리포트 화면 -->
+        <div id="result-screen" class="screen">
+            <div class="report-card">
+                <div class="report-header">
+                    <div class="stamp" id="stamp-mark">SUCCESS</div>
+                    <h2>🪐 우주 탐사 결과 리포트</h2>
+                </div>
+                <div class="report-body">
+                    <div class="result-row">
+                        <span class="label">탐사 요원</span>
+                        <span class="value" id="res-student-info">30215 홍길동</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">미션 성공 여부</span>
+                        <span class="value highlight-text" id="res-status">미션 성공!</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">남은 시간</span>
+                        <span class="value" id="res-time">24초</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">최종 스코어</span>
+                        <span class="value" id="res-score">100점</span>
+                    </div>
+                </div>
+                <div class="report-footer">
+                    <p class="verification-tip">💡 이 화면을 스크린샷으로 캡처해 선생님께 제출하세요!</p>
+                    <button id="btn-restart" class="btn">🌌 다시 탐사하기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
